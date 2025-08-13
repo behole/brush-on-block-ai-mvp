@@ -3,7 +3,7 @@
 
 -- Enable required extensions
 CREATE EXTENSION IF NOT EXISTS "uuid-ossp";
-CREATE EXTENSION IF NOT EXISTS "pgvector";
+-- CREATE EXTENSION IF NOT EXISTS "pgvector"; -- Temporarily disabled, needs specific pgvector image
 
 -- Users table (customers and agents)
 CREATE TABLE users (
@@ -58,7 +58,7 @@ CREATE TABLE knowledge_base (
     category VARCHAR(100),
     tags TEXT[],
     is_active BOOLEAN DEFAULT true,
-    embedding VECTOR(1536), -- OpenAI ada-002 embeddings
+    -- embedding VECTOR(1536), -- OpenAI ada-002 embeddings -- Temporarily disabled
     source_url TEXT,
     last_updated TIMESTAMP WITH TIME ZONE DEFAULT NOW(),
     created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
@@ -143,7 +143,7 @@ CREATE INDEX idx_conversations_status ON conversations(status);
 CREATE INDEX idx_messages_conversation_id ON messages(conversation_id);
 CREATE INDEX idx_messages_created_at ON messages(created_at);
 CREATE INDEX idx_knowledge_base_category ON knowledge_base(category);
-CREATE INDEX idx_knowledge_base_embedding ON knowledge_base USING ivfflat (embedding vector_cosine_ops) WITH (lists = 100);
+-- CREATE INDEX idx_knowledge_base_embedding ON knowledge_base USING ivfflat (embedding vector_cosine_ops) WITH (lists = 100); -- Temporarily disabled
 CREATE INDEX idx_agent_status_agent_id ON agent_status(agent_id);
 CREATE INDEX idx_escalation_rules_active ON escalation_rules(is_active);
 

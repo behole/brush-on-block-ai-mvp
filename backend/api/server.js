@@ -7,8 +7,8 @@ require('dotenv').config();
 
 const { connectDB, pool } = require('./config/database');
 const logger = require('./utils/logger');
-const errorHandler = require('./middleware/errorHandler');
-const rateLimiter = require('./middleware/rateLimiter');
+const { errorHandler } = require('./middleware/errorHandler');
+const { basicLimiter } = require('./middleware/rateLimiter');
 
 // Import routes
 const chatRoutes = require('./routes/chat');
@@ -17,7 +17,7 @@ const knowledgeRoutes = require('./routes/knowledge');
 const analyticsRoutes = require('./routes/analytics');
 
 // Import WebSocket handlers
-const socketHandler = require('../websocket/socketHandler');
+const { socketHandler } = require('../websocket/socketHandler');
 
 const app = express();
 const server = createServer(app);
@@ -43,7 +43,7 @@ app.use(helmet({
 }));
 
 app.use(cors(corsOptions));
-app.use(rateLimiter);
+app.use(basicLimiter);
 app.use(express.json({ limit: '10mb' }));
 app.use(express.urlencoded({ extended: true }));
 
